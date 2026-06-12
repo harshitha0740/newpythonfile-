@@ -1,11 +1,7 @@
-FROM python as firststage
+FROM python 
 WORKDIR /mypyapp
 COPY requirements.txt .
 RUN pip install -r requirements.txt
-COPY . .
-
-FROM firststage as finalstage
-RUN pip install -r requirements.txt --production 
 COPY . .
 CMD ["python","app.py"]
 
